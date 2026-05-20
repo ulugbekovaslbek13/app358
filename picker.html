@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Cyber Color Picker</title>
+    <style>
+        body {
+            background: #06090e;
+            color: white;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .picker-container {
+            text-align: center;
+            padding: 40px;
+            background: #0d1117;
+            border: 2px dashed #58a6ff;
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(58, 166, 255, 0.2);
+        }
+        .btn {
+            padding: 15px 30px;
+            background: #238636;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background: #2ea043;
+            transform: scale(1.05);
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #56d364;
+        }
+    </style>
+</head>
+<body>
+
+<div class="picker-container">
+    <h2>🎨 Kiber Rang Aniqlagich</h2>
+    <p style="color: #8b949e;">Tugmani bosing va ekrandagi istalgan rangni tanlang:</p>
+    <button class="btn" id="startBtn">Rangni Tanlash</button>
+    <div id="result">#______</div>
+</div>
+
+<script>
+    document.getElementById('startBtn').addEventListener('click', async () => {
+        if (!window.EyeDropper) {
+            alert("⚠️ Brauzeringiz bu funksiyani qo'llab-quvvatlamaydi (Brave yoki Chrome ishlating)!");
+            return;
+        }
+        const eyeDropper = new EyeDropper();
+        try {
+            const result = await eyeDropper.open();
+            document.getElementById('result').innerText = result.sRGBHex.toUpperCase();
+            navigator.clipboard.writeText(result.sRGBHex);
+            alert("📋 Rang kodi nusxalandi: " + result.sRGBHex);
+        } catch (err) {
+            console.log("Rang tanlanmadi.");
+        }
+    });
+</script>
+
+</body>
+</html>
